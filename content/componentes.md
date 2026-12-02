@@ -26,7 +26,7 @@ El stack de tecnologías-componentes para el Data Lake del CEPCAN es el siguient
 
 - *Data lake storage layer*: [RustFS](https://rustfs.com/) (S3-compatible object store).
 - *Ingestion and processing layer* : [PyIceberg](https://py.iceberg.apache.org/) y [`icebergr`](https://cran.r-project.org/web/packages/icebergr/index.html).
-- *Catalog layer* : [Lakekeeper](https://docs.lakekeeper.io/).
+- *Catalog layer* : [Lakekeeper](https://docs.lakekeeper.io/)-[Keycloak](https://www.keycloak.org/)-[OpenFGA](https://openfga.dev/).
 - *Query engine* : Clientes de [DuckDB](https://duckdb.org/) y [Polars](https://pola.rs/) mediante PyIceberg y `icebergr`.
 - *BI and visualization*
 
