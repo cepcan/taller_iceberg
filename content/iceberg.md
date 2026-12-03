@@ -95,13 +95,13 @@ icebergr_list_namespaces(catalog)
 La siguiente instrucción lista las tablas en un namespace:
 
 ```R
-icebergr_list_tables(catalog, "atlas")
+icebergr_list_tables(catalog, "fdi")
 ```
 
 La instrucción `icebergr_table` inicia una conexión a una tabla de Iceberg. La función regresa un
 
 ```R
-tbl <- icebergr_table(catalog, "atlas")
+tbl <- icebergr_table(catalog, "fdi.mx")
 ```
 
 Podemos consultar el schema de la tabla con la siguiente instrucción:
@@ -125,8 +125,8 @@ Para leer una tabla, necesitamos usar dos funciones: `icebergr_scan` y `icebergr
 # A scan, materialised
 icebergr_collect(
    icebergr_scan(
-      tbl, filter = id > 1000, 
-      select = c("id", "amount")
+      tbl, filter = capital_investment > 1000, 
+      select = c("source_country", "destination_country", "destination_city", "sector", "cluster", "activity", "capital_investment")
    )
 )
 # A whole table, materialised
@@ -213,6 +213,8 @@ ATTACH 'warehouse' AS my_catalog (
 La conexión al catálogo del centro se realizaría de la siguiente manera desde R:
 
 ```R
+library(glue)
+
 ## Cargamos variables de entorno
 CLIENT_ID = Sys.getenv("CLIENT_ID")
 CLIENT_SECRET = Sys.getenv("CLIENT_SECRET")
@@ -253,7 +255,7 @@ dbExecute(con, consulta_catalogo)
 Para leer una tabla en Duckdb usamos la función `dbGetQuery()` para ejecutar una consulta que genera un resultado. Realizamos la misma consulta que hicimos con `icebergr`:
 
 ```R
-dbGetQuery(con, "SELECT * FROM cepcan.atlas.cdata;")
+dbGetQuery(con, "SELECT * FROM cepcan.fdi.mx;")
 ```
 
 !!! note 
