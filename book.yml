@@ -1,4 +1,4 @@
-title:  Taller Apache Iceberg
+title:  Apache Iceberg
 description: Taller para el uso de Apache Iceberg para el acceso al Data Lakehouse del centro.
 authors:
   - name: CEPCAN
@@ -46,5 +46,13 @@ toc:
   - file: content/intro.md
   - file: content/iceberg_catalog.md
   - file: content/componentes.md
-  - file: content/iceberg.md
-  - file: content/pyiceberg.md
+  - section: R
+    children:
+    - file: content/iceberg.md
+    - file: content/icebergr_api.md
+   # - section: R
+   #   children:
+   #   - file: content/icebergr_api.md
+  - section: Python
+    children:
+    - file: content/pyiceberg.md
